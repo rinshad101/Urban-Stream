@@ -3,7 +3,6 @@ package com.urbanstream.traffic_data_service.controller;
 import com.urbanstream.traffic_data_service.model.TrafficData;
 import com.urbanstream.traffic_data_service.repository.TrafficDataRepository;
 import com.urbanstream.traffic_data_service.service.MockTrafficGenerator;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,11 +12,15 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/traffic")
-@RequiredArgsConstructor
 public class TrafficController {
 
     private final MockTrafficGenerator generator;
     private final TrafficDataRepository repository;
+
+    public TrafficController(MockTrafficGenerator generator, TrafficDataRepository repository) {
+        this.generator = generator;
+        this.repository = repository;
+    }
 
     @GetMapping("/roads")
     public List<String> getRoads() {
